@@ -1,0 +1,355 @@
+/* Arquivo: admin/admin_style.css */
+
+:root {
+    --admin-bg: #F4F7FC;
+    --admin-primary: #00529C; /* Azul SENAI */
+    --admin-secondary: #1A202C; /* Azul Escuro FLAPA */
+    --admin-accent: #E53E3E; /* Vermelho FLAPA */
+    --admin-text: #334155;
+    --admin-card-bg: #FFFFFF;
+    --admin-border: #E2E8F0;
+    --admin-shadow: rgba(0, 0, 0, 0.08);
+    --status-pendente: #F59E0B;
+    --status-aprovado: #10B981;
+    --status-rejeitado: #EF4444;
+}
+
+/* =====================================================
+ * ESTILOS GERAIS E DE LOGIN
+ * ===================================================== */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--admin-bg);
+    color: var(--admin-text);
+    margin: 0;
+}
+
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    margin: 0 auto;
+}
+
+.login-box {
+    background-color: var(--admin-card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--admin-shadow);
+    width: 100%;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.login-header h2 {
+    color: var(--admin-secondary);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+}
+.login-header p {
+    color: var(--admin-text);
+    margin-top: 0.5rem;
+}
+
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; color: var(--admin-text); }
+.form-group input { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--admin-border); border-radius: 8px; font-size: 1rem; transition: all 0.3s ease; }
+.form-group input:focus { outline: none; border-color: var(--admin-primary); box-shadow: 0 0 0 3px rgba(0, 82, 156, 0.15); }
+
+.login-button { width: 100%; padding: 1rem; border: none; border-radius: 8px; background-color: var(--admin-primary); color: white; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+.login-button:hover { background-color: #004182; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 82, 156, 0.2); }
+
+.error-message { background-color: #FEE2E2; color: #991B1B; padding: 1rem; border-radius: 8px; text-align: center; margin-bottom: 1.5rem; border: 1px solid var(--admin-accent); }
+
+
+/* =====================================================
+ * ESTILOS DO PAINEL DE ADMINISTRAÇÃO
+ * ===================================================== */
+.admin-panel-body {
+    display: block; /* Sobrescreve o display:flex do login */
+}
+
+.admin-header {
+    background-color: var(--admin-card-bg);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--admin-border);
+    box-shadow: 0 2px 10px var(--admin-shadow);
+}
+.header-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--admin-secondary);
+}
+.header-welcome {
+    font-size: 0.9rem;
+    color: var(--admin-text);
+}
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--admin-accent);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.logout-button:hover {
+    background-color: #C53030;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(229, 62, 62, 0.2);
+}
+.logout-button .icon {
+    stroke-width: 2;
+}
+
+.admin-main-content {
+    padding: 2rem;
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--admin-card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px var(--admin-shadow);
+}
+
+.content-header h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--admin-secondary);
+    margin-bottom: 0.25rem;
+}
+.content-header p {
+    color: var(--admin-text);
+    margin-top: 0;
+}
+
+/* =====================================================
+ * ESTILOS PARA A BARRA DE PESQUISA E FILTROS
+ * ===================================================== */
+.filter-bar {
+    background-color: #F9FAFB;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--admin-border);
+    margin-top: 2rem;
+}
+.filter-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    align-items: flex-end;
+    gap: 1.5rem;
+}
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+.filter-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--admin-text);
+}
+.filter-group input, .filter-group select {
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--admin-card-bg);
+}
+.filter-group input:focus, .filter-group select:focus {
+    outline: none;
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 3px rgba(0, 82, 156, 0.15);
+}
+.filter-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+.action-button.filter-btn {
+    background-color: var(--admin-primary);
+    color: white;
+}
+.action-button.clear-btn {
+    background-color: var(--admin-text);
+    color: white;
+}
+
+/* =====================================================
+ * ESTILOS PARA AÇÕES EM MASSA
+ * ===================================================== */
+.checkbox-cell {
+    width: 1%;
+    text-align: center;
+}
+.results-table input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--admin-primary);
+}
+
+.bulk-actions-bar {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: #F9FAFB;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.bulk-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bulk-actions-group label {
+    font-weight: 500;
+    color: var(--admin-text);
+}
+
+.bulk-actions-group select {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: var(--admin-card-bg);
+}
+
+.action-button.apply-btn {
+    background-color: var(--status-aprovado);
+    color: white;
+}
+.action-button.apply-btn:hover {
+    background-color: #059669;
+}
+
+
+/* =====================================================
+ * ESTILOS DA TABELA E DETALHES
+ * ===================================================== */
+.table-container { margin-top: 2rem; overflow-x: auto; }
+.results-table { width: 100%; border-collapse: collapse; text-align: left; }
+.results-table th, .results-table td { padding: 1rem; border-bottom: 1px solid var(--admin-border); }
+.results-table th { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--admin-text); }
+.results-table tbody tr:hover { background-color: #F9FAFB; }
+.status-badge { padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 500; font-size: 0.8rem; color: white; }
+.status-pendente { background-color: var(--status-pendente); }
+.status-aprovado { background-color: var(--status-aprovado); }
+.status-rejeitado { background-color: var(--status-rejeitado); }
+.action-button { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 500; transition: all 0.2s ease; }
+.action-button.view { background-color: var(--admin-primary); color: white; }
+.action-button.view:hover { background-color: #004182; }
+.action-button .icon { width: 18px; height: 18px; }
+.no-results { text-align: center; padding: 2rem; color: var(--admin-text); }
+.detail-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--admin-border); padding-bottom: 1rem; margin-bottom: 2rem; }
+.detail-header h2 { font-size: 2rem; font-weight: 700; color: var(--admin-secondary); margin: 0; }
+.detail-header p { color: var(--admin-text); margin: 0.25rem 0 0; }
+.back-button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; background-color: var(--admin-text); color: white; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; }
+.back-button:hover { background-color: var(--admin-secondary); }
+.details-layout { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; }
+.status-update-box { background-color: #F9FAFB; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--admin-border); }
+.status-update-box h4 { margin-top: 0; margin-bottom: 0.5rem; font-weight: 600; color: var(--admin-secondary); }
+.status-update-box p { margin-top: 0; margin-bottom: 1.5rem; }
+.status-update-box hr { border: none; border-top: 1px solid var(--admin-border); margin: 1.5rem 0; }
+.status-form select { width: 100%; padding: 0.7rem; border: 1px solid var(--admin-border); border-radius: 6px; margin-bottom: 1rem; }
+.action-button.update { width: 100%; justify-content: center; background-color: var(--status-aprovado); color: white; }
+.action-button.update:hover { background-color: #059669; }
+.detail-section { margin-bottom: 2.5rem; }
+.detail-section h3 { font-size: 1.25rem; font-weight: 600; color: var(--admin-primary); border-bottom: 2px solid var(--admin-border); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+.detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.detail-item { display: flex; flex-direction: column; }
+.detail-label { font-size: 0.8rem; font-weight: 500; color: var(--admin-text); margin-bottom: 0.25rem; text-transform: uppercase; }
+.detail-value { font-size: 1rem; color: var(--admin-secondary); }
+.message-box { padding: 1rem; border-radius: 8px; margin-bottom: 2rem; font-weight: 500; }
+.message-box.success { background-color: #D1FAE5; color: #065F46; }
+.message-box.error { background-color: #FEE2E2; color: #991B1B; }
+
+/* =====================================================
+ * ESTILOS PARA A PAGINAÇÃO
+ * ===================================================== */
+.pagination-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--admin-border);
+}
+
+.pagination-info {
+    font-size: 0.9rem;
+    color: var(--admin-text);
+}
+
+.pagination-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pagination-link {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    background-color: var(--admin-card-bg);
+    color: var(--admin-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.pagination-link:hover {
+    background-color: #F4F7FC;
+    border-color: var(--admin-primary);
+}
+
+.pagination-link.active {
+    background-color: var(--admin-primary);
+    color: white;
+    border-color: var(--admin-primary);
+    cursor: default;
+}
+
+/* =====================================================
+ * RESPONSIVIDADE
+ * ===================================================== */
+@media (max-width: 900px) {
+    .details-layout { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .admin-main-content { padding: 1rem; }
+    .content-container { padding: 1.5rem; }
+    .detail-header { flex-direction: column; gap: 1rem; }
+    .filter-form { grid-template-columns: 1fr; }
+    .pagination-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .results-table thead { display: none; }
+    .results-table, .results-table tbody, .results-table tr, .results-table td { display: block; width: 100%; }
+    .results-table tr { margin-bottom: 1rem; border: 1px solid var(--admin-border); border-radius: 8px; }
+    .results-table td { text-align: right; padding-left: 50%; position: relative; border-bottom: 1px solid #f0f0f0; }
+    .results-table td:last-child { border-bottom: none; }
+    .results-table td::before { content: attr(data-label); position: absolute; left: 1rem; width: calc(50% - 2rem); text-align: left; font-weight: 600; color: var(--admin-secondary); }
+}
